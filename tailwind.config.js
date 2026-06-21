@@ -43,12 +43,12 @@ module.exports = {
       keyframes: {
         /* Search modal zoom-in */
         searchModalShow: {
-          "0%":   { opacity: "0", transform: "translate(-50%, -48%) scale(0.93)" },
-          "100%": { opacity: "1", transform: "translate(-50%, -50%) scale(1)"    },
+          "0%":   { opacity: "0", transform: "scale(0.95)" },
+          "100%": { opacity: "1", transform: "scale(1)"    },
         },
         searchModalHide: {
-          "0%":   { opacity: "1", transform: "translate(-50%, -50%) scale(1)"    },
-          "100%": { opacity: "0", transform: "translate(-50%, -48%) scale(0.93)" },
+          "0%":   { opacity: "1", transform: "scale(1)"    },
+          "100%": { opacity: "0", transform: "scale(0.95)" },
         },
         /* Overlay fade */
         overlayShow: {
