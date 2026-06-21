@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApp } from "../../context/AppContext";
 import IllustrationLogin from "../../components/ui/IllustrationLogin";
+import {Login_3d, start_3d} from "../../assets"
 import { Google_SSO } from "../../assets";
 
 /* ─── College email regex ────────────────────────────────────────────────────
@@ -101,7 +102,7 @@ export default function Login() {
           <div className="w-1 h-28 rounded-full bg-white/30" />
           <div className="w-1 h-20 rounded-full bg-white/20" />
         </div>
-        <IllustrationLogin className="w-56 drop-shadow-2xl" />
+        {/* <IllustrationLogin className="w-56 drop-shadow-2xl" /> */}
       </div>
 
       {/* ════════════════════════════════════════════
@@ -188,6 +189,9 @@ export default function Login() {
         <p className="absolute bottom-6 text-sm text-gray-400 tracking-wide text-center px-4">
           Finding your community is just one step ahead !
         </p>
+      </div>
+      <div className="fixed left-1/3 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50">
+        <img src={Login_3d}/>
       </div>
     </div>
   );

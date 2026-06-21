@@ -41,3 +41,6 @@ export { default as right_finish_arrow } from "./right_finish_arrow.svg";
 export { default as dummy_profile_img } from "./dummy_profile.svg";
 export { default as Community_banner_img } from "./Community_banner_img.png";
 export { default as Community_dp } from "./Community_dp.png";
+export {default as Login_3d} from "./login_3d.png";
+export {default as Start_3d} from "./start_up_3d.png";
+

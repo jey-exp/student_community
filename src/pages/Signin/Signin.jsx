@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApp } from "../../context/AppContext";
 import IllustrationLogin from "../../components/ui/IllustrationLogin";
-import { Google_SSO } from "../../assets";
+import { Google_SSO, Login_3d } from "../../assets";
 
 const PUBLIC_DOMAINS = ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "rediffmail.com"];
 
@@ -170,6 +170,9 @@ export default function Signin() {
         <p className="absolute bottom-6 text-sm text-gray-400 tracking-wide text-center px-4">
           Finding your community is just one step ahead !
         </p>
+      </div>
+      <div className="fixed left-1/3 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50">
+              <img src={Login_3d}/>
       </div>
     </div>
   );

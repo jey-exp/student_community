@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useApp } from "../../context/AppContext";
 import { ToggleGroup, ToggleGroupItem } from "../../components/ui/ToggleGroup";
 import IllustrationOnboarding from "../../components/ui/IllustrationOnboarding";
+import {Start_3d} from "../../assets"
 
 /* ─── Community data for the tag cloud ────────────────────────────────────── */
 const ALL_COMMUNITIES = [
@@ -50,7 +51,7 @@ export default function SelectCommunity() {
           <div className="w-1 h-28 rounded-full bg-white/30" />
           <div className="w-1 h-20 rounded-full bg-white/20" />
         </div>
-        <IllustrationOnboarding className="w-60 drop-shadow-2xl" />
+        {/* <IllustrationOnboarding className="w-60 drop-shadow-2xl" /> */}
       </div>
 
       {/* ════════════════════════════════════════════
@@ -159,6 +160,9 @@ export default function SelectCommunity() {
         <p className="absolute bottom-6 text-sm text-gray-400 text-center px-4">
           Be a part of your favorite community in just one click
         </p>
+      </div>
+      <div className="fixed left-1/3 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50">
+              <img src={Start_3d}/>
       </div>
     </div>
   );

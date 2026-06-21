@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Tabs from "../../components/ui/Tabs";
@@ -248,6 +248,30 @@ function NoteResult({ note, query }) {
   );
 }
 
+function PostResult({ post, query }) {
+  return (
+    <div className="flex items-start gap-4 p-4 bg-white rounded-2xl border border-border shadow-card">
+      <div className="h-10 w-10 rounded-2xl bg-brand-lighter flex items-center justify-center shrink-0 text-lg">
+        {post.author.name.charAt(0)}
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2 mb-1 flex-wrap">
+          <span className="text-xs font-bold text-text-primary">{post.author.name}</span>
+          <span className="text-[10px] font-semibold text-brand bg-brand-lighter px-2 py-0.5 rounded-full">
+            {post.communityName}
+          </span>
+        </div>
+        <p className="text-sm text-text-secondary leading-relaxed line-clamp-2">
+          {highlight(post.content, query)}
+        </p>
+      </div>
+      <span className="text-[10px] text-text-muted shrink-0 pt-1">
+        {new Date(post.timestamp).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
+      </span>
+    </div>
+  );
+}
+
 // ─── Empty state ──────────────────────────────────────────────────────────────
 function Empty({ query, category }) {
   return (
@@ -348,6 +372,7 @@ function FilterSidebar({ filters, setFilters, counts }) {
           { label: "Communities", count: counts.communities, icon: "🏘️" },
           { label: "Events",      count: counts.events,      icon: "📅" },
           { label: "Notes",       count: counts.notes,       icon: "📄" },
+          { label: "Posts",       count: counts.posts,       icon: "💬" },
         ].map(({ label, count, icon }) => (
           <div key={label} className="flex items-center justify-between py-1.5 border-b border-border last:border-0">
             <span className="text-xs text-text-secondary flex items-center gap-1.5">
@@ -365,13 +390,24 @@ function FilterSidebar({ filters, setFilters, counts }) {
 export default function SearchResults() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { communities, events, notes, toggleJoin, setCommunityFilter, setSearchQuery } = useApp();
+  const { communities, events, notes, posts, setCommunityFilter, setSearchQuery } = useApp();
 
-  const query       = searchParams.get("q") ?? "";
-  const [activeTab, setActiveTab] = useState("all");
+  const query = searchParams.get("q") ?? "";
+  // Respect ?scope=events from the modal's scoped search
+  const scopeParam = searchParams.get("scope") ?? "all";
+  const VALID_TABS = ["all", "communities", "events", "notes", "posts"];
+  const [activeTab, setActiveTab] = useState(
+    VALID_TABS.includes(scopeParam) ? scopeParam : "all"
+  );
   const [sort,      setSort]      = useState("relevance");
   const [filters,   setFilters]   = useState({ entryFee: "All", enrolled: false, upcoming: false });
   const [modalEvent, setModalEvent] = useState(null);
+
+  // Keep activeTab in sync when the URL scope param changes
+  useEffect(() => {
+    if (VALID_TABS.includes(scopeParam)) setActiveTab(scopeParam);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scopeParam]);
 
   // ── Search + filter + sort pipeline ──────────────────────────────────────
   const matchedCommunities = useMemo(() => {
@@ -412,12 +448,27 @@ export default function SearchResults() {
     return applySort(raw, sort, "subjectName");
   }, [notes, query, sort]);
 
-  const total = matchedCommunities.length + matchedEvents.length + matchedNotes.length;
+  const matchedPosts = useMemo(() => {
+    if (!query) return [];
+    return posts
+      .filter(p =>
+        score(p.content, query) > 0 ||
+        score(p.communityName, query) > 0 ||
+        score(p.author.name, query) > 0
+      )
+      .sort((a, b) =>
+        (score(b.content, query) + score(b.communityName, query)) -
+        (score(a.content, query) + score(a.communityName, query))
+      );
+  }, [posts, query]);
+
+  const total = matchedCommunities.length + matchedEvents.length + matchedNotes.length + matchedPosts.length;
 
   const counts = {
     communities: matchedCommunities.length,
     events:      matchedEvents.length,
     notes:       matchedNotes.length,
+    posts:       matchedPosts.length,
   };
 
   // ── Navigate to community filtered feed ──────────────────────────────────
@@ -446,6 +497,7 @@ export default function SearchResults() {
     { id: "communities", label: "Communities",  count: matchedCommunities.length },
     { id: "events",      label: "Events",       count: matchedEvents.length      },
     { id: "notes",       label: "Notes",        count: matchedNotes.length       },
+    { id: "posts",       label: "Posts",        count: matchedPosts.length       },
   ];
 
   return (
@@ -491,7 +543,7 @@ export default function SearchResults() {
 
                 {/* Sort dropdown */}
                 <SelectBox
-                  value={SORT_OPTIONS.find(o => o.value === sort)?.label ?? "Relevance"}
+                  value={sort}
                   onValueChange={setSort}
                   options={SORT_OPTIONS}
                   placeholder="Sort by…"
@@ -555,6 +607,24 @@ export default function SearchResults() {
                     </div>
                   </section>
                 )}
+                {matchedPosts.length > 0 && (
+                  <section>
+                    <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-3 flex items-center gap-2">
+                      <span className="h-4 w-0.5 bg-brand rounded-full inline-block" />Posts
+                    </p>
+                    <div className="flex flex-col gap-2">
+                      {matchedPosts.slice(0, 3).map(p => (
+                        <PostResult key={p.id} post={p} query={query} />
+                      ))}
+                      {matchedPosts.length > 3 && (
+                        <button onClick={() => setActiveTab("posts")}
+                          className="text-xs text-brand font-semibold hover:underline text-left px-1">
+                          +{matchedPosts.length - 3} more posts →
+                        </button>
+                      )}
+                    </div>
+                  </section>
+                )}
               </Tabs.Content>
 
               {/* ── Communities tab ─────────────── */}
@@ -583,6 +653,16 @@ export default function SearchResults() {
                   ? <Empty query={query} category="notes" />
                   : matchedNotes.map(n => (
                     <NoteResult key={n.id} note={n} query={query} />
+                  ))
+                }
+              </Tabs.Content>
+
+              {/* ── Posts tab ───────────────────── */}
+              <Tabs.Content value="posts" className="flex flex-col gap-2">
+                {matchedPosts.length === 0
+                  ? <Empty query={query} category="posts" />
+                  : matchedPosts.map(p => (
+                    <PostResult key={p.id} post={p} query={query} />
                   ))
                 }
               </Tabs.Content>

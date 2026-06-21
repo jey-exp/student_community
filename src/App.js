@@ -22,7 +22,7 @@ function ProtectedRoute({ children }) {
 }
 
 function OnboardingRoute({ children }) {
-  const { isAuthenticated, isOnboarded } = useApp();
+  const { isAuthenticated, isOnboarded } = useApp();  
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   if (isOnboarded)      return <Navigate to="/"     replace />;
   return children;
@@ -53,9 +53,10 @@ function AppRoutes() {
       />
 
       {/* ── Protected app routes ───────────────── */}
-      <Route path="/"       element={<AppRoute><Home   /></AppRoute>} />
-      <Route path="/events" element={<AppRoute><Events /></AppRoute>} />
-      <Route path="/notes"  element={<AppRoute><Notes  /></AppRoute>} />
+      <Route path="/"       element={<AppRoute><Home          /></AppRoute>} />
+      <Route path="/events" element={<AppRoute><Events        /></AppRoute>} />
+      <Route path="/notes"  element={<AppRoute><Notes         /></AppRoute>} />
+      <Route path="/search" element={<AppRoute><SearchResults /></AppRoute>} />
 
       {/* ── Fallback ───────────────────────────── */}
       <Route path="*" element={<Navigate to="/login" replace />} />

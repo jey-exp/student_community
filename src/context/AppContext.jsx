@@ -226,7 +226,10 @@ export function AppProvider({ children }) {
   const [chats,       setChats]       = useState(INITIAL_CHATS);
   const [activeTab,   setActiveTab]   = useState("home");
   const [searchQuery, setSearchQuery] = useState("");
-  const [communityFilter, setCommunityFilter] = useState(null); // null = all
+  const [communityFilter, setCommunityFilter] = useState(null);
+  const [recentSearches, setRecentSearches]   = useState([
+    "Machine Learning", "Design Meetup", "Operating Systems", "App Dev", "Hack the Campus",
+  ]);
 
   // ── Post actions ────────────────────────────────────
   const toggleLike = (postId) => {
@@ -266,7 +269,19 @@ export function AppProvider({ children }) {
     setIsOnboarded(true);
   };
 
-  // ── Chat actions ─────────────────────────────────────
+  // ── Recent searches ──────────────────────────────────
+  const addRecentSearch = (q) => {
+    const trimmed = q.trim();
+    if (!trimmed) return;
+    setRecentSearches(prev => [
+      trimmed,
+      ...prev.filter(s => s.toLowerCase() !== trimmed.toLowerCase()),
+    ].slice(0, 8));
+  };
+
+  const removeRecentSearch = (q) => {
+    setRecentSearches(prev => prev.filter(s => s !== q));
+  };
   const sendMessage = (chatId, text) => {
     setChats(prev => prev.map(ch =>
       ch.id === chatId
@@ -294,6 +309,7 @@ export function AppProvider({ children }) {
       activeTab, setActiveTab,
       searchQuery, setSearchQuery,
       communityFilter, setCommunityFilter,
+      recentSearches, addRecentSearch, removeRecentSearch,
     }}>
       {children}
     </AppContext.Provider>

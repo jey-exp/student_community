@@ -41,6 +41,15 @@ module.exports = {
         dialog: "0 25px 60px -12px rgba(0,0,0,0.35)",
       },
       keyframes: {
+        /* Search modal zoom-in */
+        searchModalShow: {
+          "0%":   { opacity: "0", transform: "translate(-50%, -48%) scale(0.93)" },
+          "100%": { opacity: "1", transform: "translate(-50%, -50%) scale(1)"    },
+        },
+        searchModalHide: {
+          "0%":   { opacity: "1", transform: "translate(-50%, -50%) scale(1)"    },
+          "100%": { opacity: "0", transform: "translate(-50%, -48%) scale(0.93)" },
+        },
         /* Overlay fade */
         overlayShow: {
           "0%":   { opacity: "0" },
@@ -53,18 +62,20 @@ module.exports = {
         /* Dialog slide-up + fade */
         contentShow: {
           "0%":   { opacity: "0", transform: "translate(-50%, -46%) scale(0.96)" },
-          "100%": { opacity: "1", transform: "translate(-50%, -50%) scale(1)" },
+          "100%": { opacity: "1", transform: "translate(-50%, -50%) scale(1)"    },
         },
         contentHide: {
-          "0%":   { opacity: "1", transform: "translate(-50%, -50%) scale(1)" },
+          "0%":   { opacity: "1", transform: "translate(-50%, -50%) scale(1)"    },
           "100%": { opacity: "0", transform: "translate(-50%, -46%) scale(0.96)" },
         },
       },
       animation: {
-        overlayShow:  "overlayShow 180ms ease-out",
-        overlayHide:  "overlayHide 150ms ease-in",
-        contentShow:  "contentShow 220ms cubic-bezier(0.16, 1, 0.3, 1)",
-        contentHide:  "contentHide 150ms ease-in",
+        searchModalShow: "searchModalShow 240ms cubic-bezier(0.16, 1, 0.3, 1)",
+        searchModalHide: "searchModalHide 160ms ease-in",
+        overlayShow:     "overlayShow 180ms ease-out",
+        overlayHide:     "overlayHide 150ms ease-in",
+        contentShow:     "contentShow 220ms cubic-bezier(0.16, 1, 0.3, 1)",
+        contentHide:     "contentHide 150ms ease-in",
       },
     },
   },
