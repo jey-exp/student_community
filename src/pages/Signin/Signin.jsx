@@ -86,7 +86,6 @@ export default function Signin() {
           <div className="w-1 h-28 rounded-full bg-white/30" />
           <div className="w-1 h-20 rounded-full bg-white/20" />
         </div>
-        <IllustrationLogin className="w-56 drop-shadow-2xl" />
       </div>
 
       {/* ── Right ─────────────────────────────────── */}
@@ -172,7 +171,7 @@ export default function Signin() {
         </p>
       </div>
       <div className="fixed left-1/3 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50">
-              <img src={Login_3d}/>
+              <img src={Login_3d} alt="Sign In 3D Illustration" />
       </div>
     </div>
   );

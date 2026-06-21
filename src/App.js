@@ -16,10 +16,6 @@ import SearchResults   from "./pages/Search/SearchResults";
    AppRoute        → requires both; redirects to /selectcommunity if not onboarded.
 */
 
-function ProtectedRoute({ children }) {
-  const { isAuthenticated } = useApp();
-  return isAuthenticated ? children : <Navigate to="/login" replace />;
-}
 
 function OnboardingRoute({ children }) {
   const { isAuthenticated, isOnboarded } = useApp();  

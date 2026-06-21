@@ -48,7 +48,6 @@ export default function Events() {
   // ── Stats bar numbers ─────────────────────────────────────────────────────
   const enrolledCount = events.filter(e => e.enrolledByMe).length;
   const freeCount     = events.filter(e => e.entryFee.toLowerCase().includes("free")).length;
-  const upcomingCount = events.filter(e => new Date(e.lastDateToApply) >= new Date()).length;
 
   return (
     <AppShell>

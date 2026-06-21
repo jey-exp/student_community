@@ -137,7 +137,7 @@ export default function SearchModal({ open, onClose }) {
     } else {
       setDraft("");
     }
-  }, [open]);
+  }, [open, searchQuery]);
 
   /* Close on Escape */
   useEffect(() => {

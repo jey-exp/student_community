@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApp } from "../../context/AppContext";
 import { ToggleGroup, ToggleGroupItem } from "../../components/ui/ToggleGroup";
-import IllustrationOnboarding from "../../components/ui/IllustrationOnboarding";
 import {Start_3d} from "../../assets"
 
 /* ─── Community data for the tag cloud ────────────────────────────────────── */
@@ -162,7 +161,7 @@ export default function SelectCommunity() {
         </p>
       </div>
       <div className="fixed left-1/3 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50">
-              <img src={Start_3d}/>
+              <img src={Start_3d} alt="Start Onboarding 3D Illustration" />
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ import { useApp } from "../../context/AppContext";
 
 // ── Upcoming Events panel ─────────────────────────────────────────────────────
 function UpcomingEventsPanel() {
-  const { events, toggleEnroll } = useApp();
+  const { events } = useApp();
   const enrolled = events.filter(e => e.enrolledByMe);
 
   return (

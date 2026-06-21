@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApp } from "../../context/AppContext";
-import IllustrationLogin from "../../components/ui/IllustrationLogin";
-import {Login_3d, start_3d} from "../../assets"
+import { Login_3d } from "../../assets";
 import { Google_SSO } from "../../assets";
 
 /* ─── College email regex ────────────────────────────────────────────────────
@@ -191,7 +190,7 @@ export default function Login() {
         </p>
       </div>
       <div className="fixed left-1/3 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50">
-        <img src={Login_3d}/>
+        <img src={Login_3d} alt="Login 3D Illustration" />
       </div>
     </div>
   );
